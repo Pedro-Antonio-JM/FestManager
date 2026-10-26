@@ -1,15 +1,16 @@
 package festmanager.modelo.ingressos;
 import festmanager.enums.AreaAcesso;
+import festmanager.modelo.documentos.Documento;
 import festmanager.modelo.pessoas.Comprador;
 
 public class MeiaEntrada extends Ingresso{
 
-    private String documento;
-    public String  getDocumento() {
+    private Documento documento;
+    public Documento  getDocumento() {
         return documento;
     }
 
-    public MeiaEntrada(String codigo , Comprador comprador , Lote lote ,String documento){
+    public MeiaEntrada(String codigo , Comprador comprador , Lote lote ,Documento documento){
         super(codigo ,comprador ,lote);
         this.documento = documento;
     }

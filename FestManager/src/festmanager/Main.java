@@ -1,6 +1,10 @@
 package festmanager;
 
 import festmanager.enums.FuncaoStaff;
+import festmanager.modelo.documentos.CNH;
+import festmanager.modelo.documentos.CPF;
+import festmanager.modelo.documentos.Documento;
+import festmanager.modelo.documentos.RG;
 import festmanager.modelo.ingressos.*;
 import festmanager.modelo.pessoas.Administrador;
 import festmanager.modelo.pessoas.Comprador;
@@ -22,12 +26,23 @@ public class Main {
 //        }
 //
 //
-        Lote lote0 = new Lote(01, 100, 100.0);
-        ArrayList<Ingresso> ingressos = new ArrayList<Ingresso>();
-        Vip camarote = new Vip("CAM0001" ,leo ,lote0);
-        System.out.println(camarote.calcularValor());
+//        Lote lote0 = new Lote(01, 100, 100.0);
+//        ArrayList<Ingresso> ingressos = new ArrayList<Ingresso>();
+//        Vip camarote = new Vip("CAM0001" ,leo ,lote0);
+//        System.out.println(camarote.getComprador().getEmail());
 
+            ArrayList<Documento> documentos = new ArrayList<Documento>();
+            RG rg = new RG("0");
+            CPF cpf = new CPF("123.123.122-2");
+            CNH cnh = new CNH("987.765.432-2");
 
+            documentos.add(rg);
+            documentos.add(cpf);
+            documentos.add(cnh);
+
+            for (Documento d :  documentos) {
+                System.out.println(d.verificarDocumento());
+            }
 
     }
 }
