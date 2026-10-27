@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/FestManager/src/FestManager.iml" filepath="$PROJECT_DIR$/FestManager/src/FestManager.iml" />
+      <module fileurl="file://$PROJECT_DIR$/FestManager.iml" filepath="$PROJECT_DIR$/FestManager.iml" />
     </modules>
   </component>
 </project>
