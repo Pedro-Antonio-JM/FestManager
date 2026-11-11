@@ -1,18 +1,12 @@
 package festmanager;
 
-import festmanager.enums.FuncaoStaff;
-import festmanager.modelo.documentos.CNH;
-import festmanager.modelo.documentos.CPF;
-import festmanager.modelo.documentos.Documento;
+import festmanager.enums.AreaAcesso;
 import festmanager.modelo.documentos.RG;
+import festmanager.modelo.espacos.Palco;
+import festmanager.modelo.operacoes.Carrinho;
 import festmanager.modelo.ingressos.*;
-import festmanager.modelo.pessoas.Administrador;
+import festmanager.modelo.operacoes.CheckIn;
 import festmanager.modelo.pessoas.Comprador;
-import festmanager.modelo.pessoas.Pessoa;
-import festmanager.modelo.pessoas.Staff;
-import festmanager.modelo.espacos.*;
-
-import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
@@ -44,6 +38,91 @@ public class Main {
 //            for (Documento d :  documentos) {
 //                System.out.println(d.verificarDocumento());
 //            }
+//
+      Palco palco1 = new Palco(01 ,"Palco-01", 150, AreaAcesso.GERAL);
+//      Palco palco2 = new Palco(012 ,"Alco-01", 150, AreaAcesso.GERAL);
+//      Tenda tenda1 = new Tenda(02 ,"Tenda-01", 50, AreaAcesso.GERAL);
+//      Show show01 = new Show(03, "Show-01", 60, 1200, "Oruam", 2500);
+//      Palestra palestra01 = new Palestra(04 ,"Sou Campeao" ,60 ,5000 ,"Pablo Marcal");
+//      LocalDate primeiro = LocalDate.of(2026, 11, 10);
+//      LocalDateTime primeiroinicio = LocalDateTime.of(2026, 11, 10, 20, 0);
+//      LocalDateTime segundoinicio = LocalDateTime.of(2026, 11, 11 ,21 ,30);
+//      LocalDateTime terceiroinicio = LocalDateTime.of(2026, 11, 12, 20 ,0);
+//      LocalDate terceiro = LocalDate.of(2026, 11 ,12);
+//      LocalDateTime quartoinicio = LocalDateTime.of(2026, 11, 13 ,20 ,0);
+//
+//      Agendamento agendamento01 = new Agendamento(show01, palco1, primeiroinicio);
+//      Agendamento agendamento02 = new Agendamento(show01, palco1, segundoinicio);
+//      Agendamento agendamento03 = new Agendamento(show01, palco2, primeiroinicio);
+//      Agendamento agendamento04 = new Agendamento(show01, palco1, quartoinicio);
+//      Agendamento agendamento02 = new Agendamento(palestra01, palco1, segundo);
+//      Agendamento agendamento03 = new Agendamento(palestra01, palco1, terceiro);
+//      Agendamento agendamento04 = new Agendamento(palestra01, tenda1, segundo);
+//
+//      Programacao programacao = new Programacao();
+//
+//      System.out.println(programacao.adicionar(agendamento01));
+//      System.out.println(programacao.adicionar(agendamento02));
+//      System.out.println(programacao.adicionar(agendamento03));
+//      System.out.println(programacao.adicionar(agendamento04));
+//      System.out.println("");
+//      ArrayList<Agendamento> mygrade = programacao.getGrade();
+//
+//      for (Agendamento agendamento : mygrade) {
+//        System.out.println(agendamento.getInicio()+" "+agendamento.getEspaco().getNome()+" "+agendamento.getAtracao().getNome());
+//      }
+//
+//      Evento evento1 = new Evento(01, "Oficina-01", primeiro, terceiro, "UFC", 10 );
+//      Lote l1 = new Lote(1 ,6, 100);
+//      Lote l2 = new Lote(2, 6, 150);
+//
+//      evento1.getLotes().add(l1); evento1.getLotes().add(l2);
+//      evento1.getEspacos().add(palco1); evento1.getEspacos().add(tenda1);
+//
+//      l1.reservarVaga();l1.reservarVaga();l1.reservarVaga();l1.reservarVaga();
+//      l2.reservarVaga();l2.reservarVaga();l2.reservarVaga();
+//
+//      System.out.println(evento1.getTotalVendido());
+//      System.out.println(evento1.temVagaNoEvento());
+//
+//      l2.reservarVaga();l2.reservarVaga();l2.reservarVaga();
+//
+//      System.out.println(evento1.getTotalVendido());
+//      System.out.println(evento1.temVagaNoEvento());
+//
+//      System.out.println(evento1.getProgramacao().adicionar(agendamento01));
+//      System.out.println(evento1.getProgramacao().adicionar(agendamento02));
+//      System.out.println(evento1.getProgramacao().adicionar(agendamento03));
+//      System.out.println(evento1.getProgramacao().adicionar(agendamento04));
+//
+//      ArrayList<Agendamento> mygrade = evento1.getProgramacao().getGrade();
+//
+//      for (Agendamento a : mygrade){System.out.println(a.getInicio()+" "+a.getFim()+" "+a.getAtracao().getNome()+" "+a.getEspaco().getNome());}
+//
 
+      RG rgPedro = new RG("021010101-10");
+      Comprador pedro = new Comprador(01, "Pedro", "Pedro@gmail.com", "123-123-12");
+      Lote l1 = new Lote(01, 100, 100);
+      Pista pista = new Pista("1", pedro, l1);
+      Vip vip = new Vip("12", pedro, l1);
+      MeiaEntrada meia = new MeiaEntrada("123", pedro, l1 , rgPedro);
+      Cortesia cortesia = new Cortesia("1234", pedro, l1);
+
+      CheckIn checkIn = new CheckIn (pista, palco1);
+
+//      Carrinho carrinhoPedro = new Carrinho(01, pedro);
+//
+//      carrinhoPedro.adicionarIngresso(pista);
+//      carrinhoPedro.adicionarIngresso(vip);
+//      carrinhoPedro.adicionarIngresso(meia);
+//
+//      System.out.println(carrinhoPedro.getTotal());
+//
+//      carrinhoPedro.adicionarIngresso(cortesia);
+//
+//      System.out.println(carrinhoPedro.getTotal());
+
+
+    System.out.println(checkIn.getIngresso().getCodigo()+"\n"+checkIn.getEspaco().getNome()+"\n"+checkIn.getDataHora());
     }
 }
