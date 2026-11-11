@@ -3,7 +3,7 @@ import festmanager.modelo.atracoes.Atracao;
 import festmanager.modelo.espacos.Espaco;
 import java.time.LocalDateTime;
 
-public abstract class Agendamento {
+public class Agendamento implements Comparable<Agendamento> {
 
     private Atracao atracao;
     private Espaco espaco;
@@ -30,5 +30,14 @@ public abstract class Agendamento {
         mesmoEspaco = (this.espaco.getId() == outro.espaco.getId()) ? true : false;
 
         return  ver1 && ver2 && mesmoEspaco;
+    }
+
+    @Override
+    public int compareTo (Agendamento outro){
+        int comp = this.inicio.compareTo(outro.getInicio());
+
+        if (comp != 0) return comp;
+
+        return this.getEspaco().getNome().compareTo(outro.getEspaco().getNome());
     }
 }
