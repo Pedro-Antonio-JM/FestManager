@@ -1,12 +1,14 @@
 package festmanager;
 
 import festmanager.enums.AreaAcesso;
+import festmanager.enums.FuncaoStaff;
 import festmanager.modelo.documentos.RG;
 import festmanager.modelo.espacos.Palco;
-import festmanager.modelo.operacoes.Carrinho;
+import festmanager.modelo.espacos.Tenda;
 import festmanager.modelo.ingressos.*;
-import festmanager.modelo.operacoes.CheckIn;
 import festmanager.modelo.pessoas.Comprador;
+import festmanager.modelo.pessoas.Staff;
+import festmanager.servicos.CheckInService;
 
 public class Main {
     public static void main(String[] args) {
@@ -39,7 +41,8 @@ public class Main {
 //                System.out.println(d.verificarDocumento());
 //            }
 //
-      Palco palco1 = new Palco(01 ,"Palco-01", 150, AreaAcesso.GERAL);
+        Palco palco1 = new Palco(01, "Palco-01", 2, AreaAcesso.GERAL);
+        Tenda tenda = new Tenda(01234, "Tendinha", 3, AreaAcesso.GERAL);
 //      Palco palco2 = new Palco(012 ,"Alco-01", 150, AreaAcesso.GERAL);
 //      Tenda tenda1 = new Tenda(02 ,"Tenda-01", 50, AreaAcesso.GERAL);
 //      Show show01 = new Show(03, "Show-01", 60, 1200, "Oruam", 2500);
@@ -100,15 +103,28 @@ public class Main {
 //      for (Agendamento a : mygrade){System.out.println(a.getInicio()+" "+a.getFim()+" "+a.getAtracao().getNome()+" "+a.getEspaco().getNome());}
 //
 
-      RG rgPedro = new RG("021010101-10");
-      Comprador pedro = new Comprador(01, "Pedro", "Pedro@gmail.com", "123-123-12");
-      Lote l1 = new Lote(01, 100, 100);
-      Pista pista = new Pista("1", pedro, l1);
-      Vip vip = new Vip("12", pedro, l1);
-      MeiaEntrada meia = new MeiaEntrada("123", pedro, l1 , rgPedro);
-      Cortesia cortesia = new Cortesia("1234", pedro, l1);
+        RG rgPedro = new RG("021010101-10");
+        Comprador pedro = new Comprador(01, "Pedro", "Pedro@gmail.com", "123-123-12");
+        Staff pedrao = new Staff(02, "Pedrão", "Pedrao123@gmail.com", FuncaoStaff.PORTARIA);
+        Staff pedraoSec = new Staff(03, "PedraoSec", "PeSEC@gmail.com", FuncaoStaff.SEGURANCA);
+        Lote l1 = new Lote(01, 100, 100);
+        Pista pista = new Pista("1", pedro, l1);
+        Pista pista2 = new Pista("123", pedro, l1);
+        Pista pista3 = new Pista("1234", pedro, l1);
+        Pista pista4 = new Pista("1235", pedro, l1);
+        Vip vip = new Vip("12", pedro, l1);
+        MeiaEntrada meia = new MeiaEntrada("123", pedro, l1, rgPedro);
+        Cortesia cortesia = new Cortesia("1234", pedro, l1);
 
-      CheckIn checkIn = new CheckIn (pista, palco1);
+
+        CheckInService s1 = new CheckInService();
+        System.out.println(s1.registrar(pedrao, pista, palco1).getEspaco().getPublicoPresente());
+        System.out.println(s1.registrar(pedrao, pista, palco1));
+        System.out.println(s1.registrar(pedraoSec, pista2, palco1));
+        System.out.println(s1.registrar(pedrao, pista2, tenda).getEspaco().estaLotado());
+        System.out.println(s1.registrar(pedrao, pista3, palco1).getEspaco().estaLotado());
+        System.out.println(s1.registrar(pedrao, pista4, palco1));
+
 
 //      Carrinho carrinhoPedro = new Carrinho(01, pedro);
 //
@@ -123,6 +139,5 @@ public class Main {
 //      System.out.println(carrinhoPedro.getTotal());
 
 
-    System.out.println(checkIn.getIngresso().getCodigo()+"\n"+checkIn.getEspaco().getNome()+"\n"+checkIn.getDataHora());
     }
 }
