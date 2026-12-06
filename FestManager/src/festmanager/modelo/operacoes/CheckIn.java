@@ -1,9 +1,11 @@
 package festmanager.modelo.operacoes;
 import festmanager.modelo.espacos.Espaco;
 import festmanager.modelo.ingressos.Ingresso;
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class CheckIn {
+public class CheckIn implements Serializable {
     private Ingresso ingresso;
     private Espaco espaco;
     private LocalDateTime dataHora;

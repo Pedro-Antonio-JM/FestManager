@@ -1,13 +1,16 @@
 package festmanager.modelo.evento;
 
+import festmanager.excecoes.ConflitoHorarioException;
 import festmanager.modelo.espacos.Espaco;
 import festmanager.modelo.ingressos.Lote;
+import festmanager.modelo.programacao.Agendamento;
 import festmanager.modelo.programacao.Programacao;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Evento {
+public class Evento implements Serializable {
 
     private int id;
     private String nome;
@@ -91,6 +94,17 @@ public class Evento {
 
     public void adicionarLote(Lote l) {
         this.lotes.add(l);
+    }
+
+    public void agendar(Agendamento novo) throws ConflitoHorarioException {
+        LocalDate diaInicio = novo.getInicio().toLocalDate();
+        LocalDate diaFim = novo.getFim().toLocalDate();
+
+        if (diaInicio.isBefore(this.dataInicio) || diaFim.isAfter(this.dataFim)) {
+            throw new ConflitoHorarioException("Agendamento fora do período do evento (de "
+                    + this.dataInicio + " a " + this.dataFim + ").");
+        }
+        this.programacao.adicionar(novo);
     }
 
     public ArrayList<Lote> getLotes() {

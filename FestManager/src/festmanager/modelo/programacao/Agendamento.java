@@ -1,9 +1,11 @@
 package festmanager.modelo.programacao;
 import festmanager.modelo.atracoes.Atracao;
 import festmanager.modelo.espacos.Espaco;
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class Agendamento implements Comparable<Agendamento> {
+public class Agendamento implements Comparable<Agendamento>, Serializable {
 
     private Atracao atracao;
     private Espaco espaco;
@@ -23,13 +25,27 @@ public class Agendamento implements Comparable<Agendamento> {
         return inicio.plusMinutes(atracao.getDuracaoMin());
     }
 
+    private boolean cruzaHorario(Agendamento outro){
+        boolean retorno = false;
+        if ((this.inicio.isBefore(outro.getFim())) && (this.getFim().isAfter(outro.inicio))) {
+            retorno = true;
+        }
+        return retorno;
+    }
+
+    public boolean atracaoSimultanea (Agendamento outro){
+        boolean ver; boolean mesmaAtracao;
+        ver = this.cruzaHorario(outro);
+        mesmaAtracao = (this.atracao.getId() == outro.atracao.getId()) ? true:false;
+        return ver && mesmaAtracao;
+    }
+
     public boolean sobrepoe (Agendamento outro){
-        boolean ver1; boolean ver2; boolean mesmoEspaco;
-        ver1 = (this.inicio.isBefore(outro.getFim())) ? true : false;
-        ver2 = (this.getFim().isAfter(outro.inicio));
+        boolean ver; boolean mesmoEspaco;
+        ver = this.cruzaHorario(outro);
         mesmoEspaco = (this.espaco.getId() == outro.espaco.getId()) ? true : false;
 
-        return  ver1 && ver2 && mesmoEspaco;
+        return  ver && mesmoEspaco;
     }
 
     @Override

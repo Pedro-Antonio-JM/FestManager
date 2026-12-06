@@ -1,6 +1,9 @@
 package festmanager.modelo.atracoes;
 
-public abstract class Atracao {
+import java.io.Serial;
+import java.io.Serializable;
+
+public abstract class Atracao implements Serializable {
 
     private int id;
     private String nome;

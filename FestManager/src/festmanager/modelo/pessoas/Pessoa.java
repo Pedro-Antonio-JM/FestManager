@@ -1,6 +1,8 @@
 package festmanager.modelo.pessoas;
 
-public abstract class Pessoa {
+import java.io.Serializable;
+
+public abstract class Pessoa implements Serializable {
 
     private int id;
     public int getId(){

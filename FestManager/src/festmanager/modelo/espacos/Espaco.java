@@ -2,7 +2,9 @@ package festmanager.modelo.espacos;
 
 import festmanager.enums.AreaAcesso;
 
-public abstract class Espaco {
+import java.io.Serializable;
+
+public abstract class Espaco implements Serializable {
 
     private int id;
     private String nome;
