@@ -3,7 +3,9 @@ import festmanager.modelo.pessoas.Comprador;
 import festmanager.enums.StatusIngresso;
 import festmanager.enums.AreaAcesso;
 
-public abstract class Ingresso {
+import java.io.Serializable;
+
+public abstract class Ingresso implements Serializable {
 
     private String codigo;
 

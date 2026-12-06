@@ -1,6 +1,8 @@
 package festmanager.modelo.ingressos;
 
-public class Lote {
+import java.io.Serializable;
+
+public class Lote implements Serializable {
 //sem sets ,pois os valores sao alterados com metodos.
     private int numero;
     public int getNumero() {

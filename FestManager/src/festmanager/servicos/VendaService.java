@@ -1,14 +1,17 @@
 package festmanager.servicos;
 import festmanager.excecoes.DocumentoInvalidoException;
 import festmanager.excecoes.LotacaoEsgotadaException;
+import festmanager.excecoes.PermissaoNegadaException;
 import festmanager.modelo.documentos.Documento;
 import festmanager.modelo.evento.Evento;
 import festmanager.modelo.ingressos.*;
 import festmanager.modelo.pessoas.Comprador;
+import festmanager.modelo.pessoas.Pessoa;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class VendaService {
+public class VendaService implements Serializable {
 
     private int proximoCodigo;
     private ArrayList<Ingresso> ingressosVendidos;
@@ -25,7 +28,10 @@ public class VendaService {
     private Lote proximoLoteComVaga(Evento evento) {
         Lote lote = null;
         for (Lote l : evento.getLotes()) {
-            if (l.temVaga()) lote = l;
+            if (l.temVaga()) {
+                lote = l;
+                break;
+            }
         }
         return lote;
     }
@@ -33,7 +39,10 @@ public class VendaService {
     private Lote proximoLoteParaMeia(Evento evento) {
         Lote lote = null;
         for (Lote l : evento.getLotes()) {
-            if ((l.temVaga()) && (l.podeVenderMeia())) lote = l;
+            if ((l.temVaga()) && (l.podeVenderMeia())) {
+                lote = l;
+                break;
+            }
         }
         return lote;
     }
@@ -44,11 +53,22 @@ public class VendaService {
         return codigo;
     }
 
+    public Ingresso buscarPorCodigo (String codigo){
+        Ingresso ingresso = null;
+        for (Ingresso i : this.ingressosVendidos){
+            if (i.getCodigo().equals(codigo)){
+                ingresso = i;
+                break;
+            }
+        }
+        return ingresso;
+    }
+
     public Ingresso venderPista(Evento evento, Comprador comprador) throws LotacaoEsgotadaException {
         if (evento.temVagaNoEvento()) {
             Lote proxLote = this.proximoLoteComVaga(evento);
             if (proxLote == null) {
-                throw new LotacaoEsgotadaException("Evento lotado.");
+                throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
             }
             proxLote.reservarVaga();
             Pista pista = new Pista(this.gerarCodigo(), comprador, proxLote);
@@ -56,7 +76,7 @@ public class VendaService {
             this.ingressosVendidos.add(pista);
             return pista;
         } else {
-            throw new LotacaoEsgotadaException("Evento lotado.");
+            throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
         }
     }
 
@@ -64,7 +84,7 @@ public class VendaService {
         if (evento.temVagaNoEvento()) {
             Lote proxLote = this.proximoLoteComVaga(evento);
             if (proxLote == null) {
-                throw new LotacaoEsgotadaException("Evento lotado.");
+                throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
             }
             proxLote.reservarVaga();
             Vip vip = new Vip(this.gerarCodigo(), comprador, proxLote);
@@ -72,7 +92,7 @@ public class VendaService {
             this.ingressosVendidos.add(vip);
             return vip;
         } else {
-            throw new LotacaoEsgotadaException("Evento lotado.");
+            throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
         }
     }
 
@@ -80,15 +100,15 @@ public class VendaService {
         if (evento.temVagaNoEvento()) {
             Lote proxLote = this.proximoLoteComVaga(evento);
             if (proxLote == null) {
-                throw new LotacaoEsgotadaException("Evento lotado.");
+                throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
             }
             proxLote.reservarVaga();
-            Camarote Camarote = new Camarote(this.gerarCodigo(), comprador, proxLote);
-            comprador.adicionarIngresso(Camarote);
-            this.ingressosVendidos.add(Camarote);
-            return Camarote;
+            Camarote camarote = new Camarote(this.gerarCodigo(), comprador, proxLote);
+            comprador.adicionarIngresso(camarote);
+            this.ingressosVendidos.add(camarote);
+            return camarote;
         } else {
-            throw new LotacaoEsgotadaException("Evento lotado.");
+            throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
         }
     }
 
@@ -103,15 +123,35 @@ public class VendaService {
                     comprador.adicionarIngresso(meia);
                     return meia;
                 } else {
-                    throw new LotacaoEsgotadaException("Evento sem vaga para meia.");
+                    throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " sem vaga para meia.");
                 }
             } else {
                 throw new DocumentoInvalidoException("Documento inválido.");
             }
         } else {
-            throw new LotacaoEsgotadaException("Evento lotado.");
+            throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
         }
     }
 
+    public Ingresso emitirCortesia (Evento evento, Comprador comprador, Pessoa emissor) throws PermissaoNegadaException, LotacaoEsgotadaException {
+        if (emissor.podeEmitirCortesia()) {
+            if (evento.temVagaNoEvento()) {
+                Lote proxLote = this.proximoLoteComVaga(evento);
+                if (proxLote == null) {
+                    throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
+                }
+                proxLote.reservarVaga();
+                Cortesia cortesia = new Cortesia(this.gerarCodigo(), comprador, proxLote);
+                comprador.adicionarIngresso(cortesia);
+                this.ingressosVendidos.add(cortesia);
+                return cortesia;
+            } else {
+                throw new LotacaoEsgotadaException("Evento " + evento.getNome() + " lotado.");
+            }
+        } else {
+            throw new PermissaoNegadaException("Permissão para " + emissor.getNome() + " negada.");
+        }
+    }
 
 }
+

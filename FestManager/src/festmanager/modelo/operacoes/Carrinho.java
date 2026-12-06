@@ -1,10 +1,12 @@
 package festmanager.modelo.operacoes;
 import festmanager.modelo.ingressos.Ingresso;
 import festmanager.modelo.pessoas.Comprador;
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-public class Carrinho {
+public class Carrinho implements Serializable {
     private int id;
     private Comprador comprador;
     private ArrayList<Ingresso> ingressos;
